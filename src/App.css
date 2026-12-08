@@ -1,8 +1,10 @@
+/* Estilos do catálogo, incluindo a navegação, a grade de aulas e o modal de vídeo. */
 
 /* =========================
    CORES E CONFIGURAÇÕES
 ========================= */
 
+/* As propriedades personalizadas em :root permitem reutilizar as cores com var(). */
 :root {
   --background: #141414;
   --header-background: #090909;
@@ -17,6 +19,7 @@
    CABEÇALHO
 ========================= */
 
+/* O cabeçalho acompanha a rolagem a partir do topo. Flexbox distribui o logotipo e os links. */
 .header {
   position: sticky;
   top: 0;
@@ -39,6 +42,7 @@
   text-decoration: none;
 }
 
+/* Os links formam uma linha flexível que pode quebrar quando falta espaço. */
 nav {
   display: flex;
   align-items: center;
@@ -75,6 +79,7 @@ nav a:focus-visible {
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* clamp() faz o título variar com a largura da tela dentro de limites mínimo e máximo. */
 .hero h1 {
   margin: 0 0 15px;
   color: var(--text-primary);
@@ -121,6 +126,7 @@ nav a:focus-visible {
    SEÇÕES DOS CURSOS
 ========================= */
 
+/* scroll-margin-top deixa espaço para o cabeçalho fixado ao navegar por uma âncora. */
 .course-section {
   width: 100%;
   max-width: 1500px;
@@ -161,6 +167,7 @@ nav a:focus-visible {
    GRID DOS CURSOS
 ========================= */
 
+/* O Grid divide o espaço em três colunas iguais. minmax(0, 1fr) deixa as colunas encolherem com a tela. */
 .course-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -171,6 +178,7 @@ nav a:focus-visible {
    CARTÕES
 ========================= */
 
+/* O cartão usa Flexbox em coluna para empilhar a miniatura e a área de informações. */
 .course-card {
   display: flex;
   flex-direction: column;
@@ -190,6 +198,7 @@ nav a:focus-visible {
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
 }
 
+/* A miniatura ocupa uma área 16:9, e object-fit: cover preenche essa área sem deformar a imagem. */
 .course-card img {
   display: block;
   width: 100%;
@@ -224,6 +233,7 @@ nav a:focus-visible {
    BOTÕES DOS CURSOS
 ========================= */
 
+/* Os botões dividem o espaço em duas colunas. A margem automática os empurra para o final do cartão. */
 .card-buttons {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -269,6 +279,7 @@ nav a:focus-visible {
    JANELA DO VÍDEO
 ========================= */
 
+/* A sobreposição fixa cobre a janela. Flexbox centraliza o conteúdo, acima do cabeçalho pelo z-index. */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -317,6 +328,7 @@ nav a:focus-visible {
   border-color: var(--primary);
 }
 
+/* A proporção 16:9 é preservada mesmo quando a largura do modal diminui. */
 .video-container {
   overflow: hidden;
   aspect-ratio: 16 / 9;
@@ -335,6 +347,7 @@ nav a:focus-visible {
    RESPONSIVIDADE
 ========================= */
 
+/* Em telas de até 1000 px, a grade passa a duas colunas e o cabeçalho pode quebrar linha. */
 @media (max-width: 1000px) {
   .course-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -349,6 +362,7 @@ nav a:focus-visible {
   }
 }
 
+/* Em telas de até 650 px, a grade usa uma coluna, a navegação pode rolar na horizontal e o modal tem menos espaço interno. */
 @media (max-width: 650px) {
   .header {
     padding: 16px 5%;

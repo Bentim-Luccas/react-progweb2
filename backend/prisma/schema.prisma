@@ -1,13 +1,17 @@
+// Schema que descreve o banco relacional do DevFlix e a geração do cliente usado no backend.
 generator client {
+  // O generator escreve o Prisma Client em src/generated/prisma no formato de módulos ES.
   provider     = "prisma-client"
   output       = "../src/generated/prisma"
   moduleFormat = "esm"
 }
 
+// O banco é PostgreSQL. A URL usada pela CLI fica em prisma7.config.ts.
 datasource db {
   provider = "postgresql"
 }
 
+// Categoria do catálogo. Seu ID é uma chave primária autoincrementada, e o slug é único entre as categorias.
 model Category {
   id        Int      @id @default(autoincrement())
   name      String
@@ -15,9 +19,11 @@ model Category {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // Relação um para muitos. Uma categoria pode reunir vários cursos.
   courses Course[]
 }
 
+// Curso do catálogo. Tem chave primária própria, slug único e pertence a uma categoria.
 model Course {
   id          Int      @id @default(autoincrement())
   title       String
@@ -28,14 +34,18 @@ model Course {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  // categoryId é a chave estrangeira. Restrict impede excluir a categoria enquanto houver cursos vinculados.
   categoryId Int
   category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
 
+  // Relação um para muitos. Um curso pode reunir várias aulas.
   lessons Lesson[]
 
+  // O índice em categoryId ajuda nas consultas que filtram cursos pela categoria.
   @@index([categoryId])
 }
 
+// Aula de um curso. A posição define sua ordem na lista, e videoId identifica o vídeo no YouTube.
 model Lesson {
   id          Int      @id @default(autoincrement())
   title       String
@@ -45,9 +55,11 @@ model Lesson {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  // courseId é a chave estrangeira. Cascade remove as aulas quando o curso correspondente é excluído.
   courseId Int
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
 
+  // A chave única composta impede repetir uma posição no mesmo curso. O índice por courseId ajuda na busca das aulas.
   @@unique([courseId, position])
   @@index([courseId])
 }

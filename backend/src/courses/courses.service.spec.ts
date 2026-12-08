@@ -1,3 +1,4 @@
+// Testes unitários do serviço de cursos sem usar o PostgreSQL.
 
 import {
   describe,
@@ -16,6 +17,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 describe('CoursesService', () => {
   let service: CoursesService;
 
+  // O mock oferece os dois métodos do Prisma usados pelo serviço e registra as chamadas.
   const prismaMock = {
     course: {
       findMany: vi.fn(),
@@ -23,6 +25,7 @@ describe('CoursesService', () => {
     },
   };
 
+  // Limpa o histórico dos mocks e injeta o objeto simulado no lugar do PrismaService para cada teste.
   beforeEach(async () => {
     vi.clearAllMocks();
 
@@ -42,6 +45,7 @@ describe('CoursesService', () => {
     );
   });
 
+  // Na listagem, verifica a resposta simulada e se a consulta foi chamada uma vez.
   it('deve listar os cursos', async () => {
     const courses = [
       {
@@ -66,6 +70,7 @@ describe('CoursesService', () => {
       .toHaveBeenCalledOnce();
   });
 
+  // No detalhe, confere também se o ID solicitado foi enviado no filtro where.
   it('deve encontrar um curso pelo ID', async () => {
     const course = {
       id: 1,
@@ -89,6 +94,7 @@ describe('CoursesService', () => {
       );
   });
 
+  // Um retorno null simula um curso ausente. O teste verifica a exceção que o NestJS converte em HTTP 404.
   it('deve retornar 404 para curso inexistente', async () => {
     prismaMock.course.findUnique.mockResolvedValue(
       null,

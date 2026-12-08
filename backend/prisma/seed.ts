@@ -1,8 +1,10 @@
+// Script que preenche o banco com categorias, cursos e aulas usadas como dados iniciais.
 
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
+// dotenv lê o .env do diretório de execução. PrismaPg usa DATABASE_URL para configurar o cliente gerado.
 const connectionString = process.env.DATABASE_URL;
 
 if (!connectionString) {
@@ -12,10 +14,12 @@ if (!connectionString) {
 const adapter = new PrismaPg({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
+// Grava primeiro as categorias e depois os cursos e as aulas, que precisam dos IDs já registrados.
 async function main() {
   console.log('Iniciando seed do DevFlix...');
 
   // Categorias
+  // upsert usa o slug único para localizar a categoria. Se existir, atualiza. Caso contrário, cria.
   const frontend = await prisma.category.upsert({
     where: { slug: 'frontend' },
     update: { name: 'Desenvolvimento Frontend' },
@@ -44,6 +48,7 @@ async function main() {
   });
 
   // Cursos
+  // Cada curso também é localizado pelo slug e usa o ID da categoria obtido na etapa anterior.
   const react = await prisma.course.upsert({
     where: { slug: 'react-iniciantes' },
     update: {
@@ -96,6 +101,7 @@ async function main() {
   });
 
   // Aulas
+  // As posições são definidas dentro de cada curso, por isso podem se repetir entre cursos diferentes.
   const lessons = [
     {
       courseId: react.id,
@@ -127,7 +133,9 @@ async function main() {
     },
   ];
 
+  // Para cada aula, o par curso e posição identifica qual registro atualizar ou criar.
   for (const lesson of lessons) {
+    // A desestruturação separa os campos da chave e reúne os demais dados no objeto usado para atualizar.
     const { courseId, position, ...data } = lesson;
 
     await prisma.lesson.upsert({
@@ -149,6 +157,7 @@ async function main() {
   console.log('Seed finalizado com sucesso!');
 }
 
+// Em caso de erro, registra a falha e sinaliza ao terminal. finally fecha a conexão em qualquer resultado.
 main()
   .catch((error) => {
     console.error('Erro ao executar seed:', error);

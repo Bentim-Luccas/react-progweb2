@@ -1,4 +1,6 @@
+// Catálogo local de aulas consumido pelo frontend a partir de uma lista de categorias.
 
+// O ID da categoria também é usado na navegação. Cada aula tem seu próprio ID e um videoId para a miniatura e o player.
 export const categories = [
   {
     id: "frontend",

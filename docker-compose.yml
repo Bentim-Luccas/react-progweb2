@@ -1,21 +1,28 @@
+# Infraestrutura do DevFlix. Define o PostgreSQL em um contêiner e um volume para os dados.
 
 services:
   postgres:
+    # A imagem oficial da série 17 é usada no contêiner nomeado abaixo.
     image: postgres:17
     container_name: devflix-postgres
+    # O Docker tenta manter o serviço ativo, respeitando uma parada manual.
     restart: unless-stopped
 
+    # Estas variáveis são usadas pela imagem na inicialização de um diretório de dados vazio.
     environment:
       POSTGRES_USER: devflix
       POSTGRES_PASSWORD: devflix123
       POSTGRES_DB: devflix_db
 
+    # A porta 5433 do computador aponta para a 5432 do contêiner. O acesso publicado fica no loopback IPv4.
     ports:
       - "127.0.0.1:5433:5432"
 
+    # O volume preserva os arquivos do banco mesmo que o contêiner seja recriado.
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+    # pg_isready verifica periodicamente se o PostgreSQL aceita conexões.
     healthcheck:
       test:
         - CMD-SHELL
@@ -24,5 +31,6 @@ services:
       timeout: 5s
       retries: 10
 
+# Declara o volume nomeado usado pelo serviço.
 volumes:
   postgres_data:

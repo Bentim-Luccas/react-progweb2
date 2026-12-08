@@ -1,7 +1,11 @@
+// Modal que exibe o vídeo do YouTube correspondente à aula selecionada.
 
+// Recebe a aula pela prop course e usa onClose para pedir o fechamento ao componente pai.
 function VideoPlayer({ course, onClose }) {
+  // Retornar null mantém o modal e o iframe fora da tela enquanto nenhuma aula estiver selecionada.
   if (!course) return null;
 
+  // Clicar no fundo fecha o modal. stopPropagation impede que cliques dentro do conteúdo acionem o fundo.
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div
@@ -18,6 +22,7 @@ function VideoPlayer({ course, onClose }) {
         <h2>{course.title}</h2>
 
         <div className="video-container">
+          {/* O iframe incorpora o player do YouTube usando o videoId da aula. */}
           <iframe
             src={`https://www.youtube.com/embed/${course.videoId}`}
             title={course.title}

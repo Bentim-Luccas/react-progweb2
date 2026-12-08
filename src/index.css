@@ -1,3 +1,4 @@
+/* Estilos globais do aplicativo, como tipografia, dimensões básicas e preferências de acessibilidade. */
 
 :root {
   font-family: Arial, Helvetica, sans-serif;
@@ -8,10 +9,12 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Com border-box, borda e espaçamento interno entram no cálculo da largura e da altura. */
 * {
   box-sizing: border-box;
 }
 
+/* A rolagem suave é usada ao seguir os links para as seções da página. */
 html {
   scroll-behavior: smooth;
 }
@@ -41,11 +44,13 @@ a {
   min-height: 100vh;
 }
 
+/* O contorno ajuda a localizar o elemento em foco durante a navegação por teclado. */
 :focus-visible {
   outline: 2px solid #e50914;
   outline-offset: 3px;
 }
 
+/* Respeita a preferência por movimento reduzido ao desativar a rolagem suave e encurtar animações e transições. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
